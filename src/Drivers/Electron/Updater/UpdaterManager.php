@@ -160,6 +160,16 @@ class UpdaterManager
     }
 
     /**
+     * Create an instance of the GitLab updater driver.
+     *
+     * @return \Native\Desktop\Drivers\Electron\Updater\Contracts\Updater
+     */
+    protected function createGitLabDriver(array $config)
+    {
+        return new GitLabProvider($config);
+    }
+
+    /**
      * Dynamically call the default updater instance.
      *
      * @param  string  $method

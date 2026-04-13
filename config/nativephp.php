@@ -62,6 +62,7 @@ return [
         'AWS_*',
         'AZURE_*',
         'GITHUB_*',
+        'GITLAB_*',
         'DO_SPACES_*',
         '*_SECRET',
         'BIFROST_*',
@@ -101,7 +102,7 @@ return [
 
         /**
          * The updater provider to use.
-         * Supported: "github", "s3", "spaces"
+         * Supported: "github", "gitlab", "s3", "spaces"
          * Note: The "s3" provider is compatible with S3-compatible services like Cloudflare R2.
          */
         'default' => env('NATIVEPHP_UPDATER_PROVIDER', 'spaces'),
@@ -117,6 +118,17 @@ return [
                 'autoupdate_token' => env('GITHUB_AUTOUPDATE_TOKEN'), // Read-only token used by the updater for private repos
                 'channel' => env('GITHUB_CHANNEL', 'latest'),
                 'releaseType' => env('GITHUB_RELEASE_TYPE', 'draft'),
+            ],
+
+            'gitlab' => [
+                'driver' => 'gitlab',
+                'host' => env('GITLAB_HOST'),
+                'projectId' => env('GITLAB_PROJECT_ID'),
+                'token' => env('GITLAB_TOKEN'),
+                'vPrefixedTagName' => env('GITLAB_V_PREFIXED_TAG_NAME', true),
+                'private' => env('GITLAB_PRIVATE', false),
+                'autoupdate_token' => env('GITLAB_AUTOUPDATE_TOKEN'), // Read-only token used by the updater for private repos
+                'channel' => env('GITLAB_CHANNEL', 'latest'),
             ],
 
             's3' => [
